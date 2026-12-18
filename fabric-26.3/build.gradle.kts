@@ -6,6 +6,9 @@ plugins {
 }
 
 repositories {
+    maven("https://maven.shedaniel.me/")
+    maven("https://maven.terraformersmc.com/releases/")
+    maven("https://api.modrinth.com/maven")
     maven("https://maven.fallenbreath.me/releases")
     maven("https://jitpack.io")
 }
