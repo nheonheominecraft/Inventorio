@@ -88,4 +88,21 @@ tasks.processResources {
     filesMatching("fabric.mod.json") {
         expand("version" to project.version)
     }
+
+    // 26.3 uses the 97.1 resource-pack format and requires min_format/max_format.
+    // The legacy shared pack.mcmeta is kept for 1.20.x–1.21.x builds, so replace
+    // its old placeholder-based metadata only in this isolated 26.3 build.
+    doLast {
+        destinationDir.resolve("pack.mcmeta").writeText(
+            """
+            {
+              "pack": {
+                "description": "Resources for Inventorio",
+                "min_format": [97, 1],
+                "max_format": [97, 1]
+              }
+            }
+            """.trimIndent() + "\n",
+        )
+    }
 }
