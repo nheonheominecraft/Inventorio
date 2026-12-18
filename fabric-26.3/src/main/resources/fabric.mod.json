@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "inventorio",
+  "version": "${version}",
+  "name": "Inventorio",
+  "description": "An inventory enhancement mod. Community port for Minecraft 26.3.",
+  "authors": [
+    "RubixDev",
+    "LizardOfOz",
+    "nheonheominecraft (26.3 community port)"
+  ],
+  "contact": {
+    "homepage": "https://github.com/RubixDev/Inventorio",
+    "sources": "https://github.com/nheonheominecraft/Inventorio/tree/port/26.3-fabric",
+    "issues": "https://github.com/nheonheominecraft/Inventorio/issues"
+  },
+  "license": "All Rights Reserved",
+  "icon": "icon.png",
+  "entrypoints": {
+    "main": [
+      {
+        "value": "de.rubixdev.inventorio.InventorioFabric",
+        "adapter": "kotlin"
+      }
+    ],
+    "modmenu": [
+      {
+        "value": "de.rubixdev.inventorio.integration.ModMenuIntegration",
+        "adapter": "kotlin"
+      }
+    ]
+  },
+  "mixins": [
+    "inventorio.mixins.json",
+    "inventorio-fabric.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "26.3",
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "fabric-language-kotlin": ">=1.14.3",
+    "cloth-config": "*"
+  },
+  "suggests": {
+    "modmenu": "*",
+    "clumps": "*",
+    "trinkets": "*"
+  }
+}
