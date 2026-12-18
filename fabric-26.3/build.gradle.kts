@@ -5,6 +5,11 @@ plugins {
     kotlin("jvm") version "2.5.0"
 }
 
+repositories {
+    maven("https://maven.fallenbreath.me/releases")
+    maven("https://jitpack.io")
+}
+
 base {
     archivesName.set(providers.gradleProperty("archives_base_name").get())
 }
@@ -58,7 +63,11 @@ dependencies {
     compileOnly("maven.modrinth:clumps:${property("clumps_version")}")
     compileOnly("maven.modrinth:XaT8sLP6:${property("trinkets_version")}")
 
-    include(implementation("me.fallenbreath:conditional-mixin-fabric:0.6.4")!!)
+    include(
+        implementation(
+            "com.github.Fallen-Breath.conditional-mixin:conditional-mixin-fabric:v0.6.5",
+        )!!,
+    )
 }
 
 tasks.withType<JavaCompile>().configureEach {
